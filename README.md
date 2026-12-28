@@ -80,3 +80,38 @@ ad-user-auto-auth/
     - Checks rows before creation
     - Prints summary
 ---
+
+## What Happens in Each Situation
+
+| Situation | What the script does |
+|---|---|
+| `FirstName`, `LastName`, or `OU` is blank | Fails that row, logs an ERROR, keeps going |
+| `Username` is blank | Builds one (first initial + last name, lowercase) |
+| Username already exists | Skips the row and logs a WARNING |
+| Username is longer than 20 characters | Fails that row and logs an ERROR |
+| OU doesn't exist | Fails that row and logs an ERROR |
+| A group doesn't exist | Still creates the user, and logs a WARNING for that group |
+| Extra spaces around a value | Trims them |
+| Same CSV run twice | The second run skips everyone, so it is safe to repeat |
+
+---
+
+## Test Files
+
+**`data/users.csv`** has six new hires. Expected result: **6 created, 0 skipped, 0 failed.** One row has a blank username, to test the username builder.
+
+**`data/users-with-errors.csv`** has seven rows that each test a problem:
+
+| Row | What it tests | Expected result |
+|---|---|---|
+| Lena Fischer | A normal user | Created |
+| Omar | No last name | Failed |
+| Lars Fischer | Same username as Lena | Skipped |
+| Hana Kimura | OU `Finance` doesn't exist | Failed |
+| Ravi Menon | Group `GG_Marketing` doesn't exist | Created, with a warning |
+| Bartholomew Featherstonehaugh | Username over 20 characters | Failed |
+| Tomas Reyes | Extra spaces around the values | Created (spaces trimmed) |
+
+Expected summary: **3 created, 1 skipped, 3 failed.**
+
+---
