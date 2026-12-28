@@ -1,0 +1,7 @@
+FirstName,LastName,Username,Department,Title,OU,Groups
+Maria,Lopez,mlopez,Sales,Sales Associate,Employees,GG_Sales
+Devon,Carter,dcarter,Sales,Account Manager,Employees,GG_Sales
+Aisha,Rahman,arahman,Sales,Sales Associate,Employees,GG_Sales
+Marcus,Webb,mwebb,Operations,Warehouse Coordinator,Employees,
+Elena,Petrova,epetrova,Operations,Office Administrator,Employees,
+Priya,Nair,,IT,Help Desk Technician,IT,GG_IT_Admins

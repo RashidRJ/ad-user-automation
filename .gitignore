@@ -1,0 +1,8 @@
+logs/*
+!logs/.gitkeep
+reports/
+*.secret
+*.cred
+passwords*.txt
+Thumbs.db
+.vscode/
