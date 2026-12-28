@@ -1,4 +1,4 @@
-# AD User Automation Tool
+# AD User Authentication Automation Tool
 
 My goal on this project is to create AD users from a CSV file using a PowerShell script, allowing me to add a goroup of new hires takes one command instead of lots of manually clicking.
 
@@ -22,4 +22,47 @@ It runs against the domain from my [IT support home lab](https://github.com/Rash
 Check by running:
 ```powershell
 Get-ADOrganizationalUnit -Filter * | Select-Object Name
-Get-ADGroup -Filter 'Name -like "GG_*"' | Select-Object Name```
+Get-ADGroup -Filter 'Name -like "GG_*"' | Select-Object Name
+```
+
+---
+
+## CSV Format
+
+The CSV has these rows and cols:
+
+| Column | Required? | Example | Notes |
+|---|---|---|---|
+| `FirstName` | Yes | `Maria` | |
+| `LastName` | Yes | `Lopez` | |
+| `Username` | No | `mlopez` | If blank, script should build one for user |
+| `Department` | No | `Sales` | Saved on account |
+| `Title` | No | `Sales Associate` | Saved on account |
+| `OU` | Yes | `Employees` | Existing OUs |
+| `Groups` | No | `GG_Sales` | Existing groups |
+
+No passwords used.
+
+Example row:
+
+```
+FirstName,LastName,Username,Department,Title,OU,Groups
+Maria,Lopez,mlopez,Sales,Sales Associate,Employees,GG_Sales
+```
+
+---
+
+## File System
+
+```
+ad-user-auto-auth/
+├── README.md
+├── .gitignore
+├── data/
+│   ├── users.csv     
+│   └── users-with-errors.csv  
+├── scripts/                  
+└── logs/                  
+```
+
+---
