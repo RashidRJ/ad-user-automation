@@ -52,7 +52,7 @@ Maria,Lopez,mlopez,Sales,Sales Associate,Employees,GG_Sales
 
 ---
 
-## File System
+## Current File System
 
 ```
 ad-user-auto-auth/
@@ -65,4 +65,18 @@ ad-user-auto-auth/
 └── logs/                  
 ```
 
+---
+## What the Script Does
+- Main steps:
+    - Import users from CSV
+    - Make checks on required fields
+    - Create user in OU from CSV
+    - Assign name, title, etc... (`username@lab.local`)
+    - Set temp password
+    - Add user to listed group
+- Logging and Error Handling
+    - Logs every action to log file in `logs/`
+    - Throw exceptions
+    - Checks rows before creation
+    - Prints summary
 ---
