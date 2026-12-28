@@ -1,6 +1,6 @@
-# AD User Authentication Automation Tool
+# AD User Creation Automation Tool
 
-My goal on this project is to create AD users from a CSV file using a PowerShell script, allowing me to add a group of new hires takes one command instead of lots of manually clicking.
+My goal on this project is to create AD users from a CSV file using a PowerShell script so adding a group of new hires takes one command instead of lots of manually clicking.
 
 It runs against the domain from my [IT support home lab](https://github.com/RashidRJ/it-support-homelab) (`lab.local`).
 
@@ -55,7 +55,7 @@ Maria,Lopez,mlopez,Sales,Sales Associate,Employees,GG_Sales
 ## Current File System
 
 ```
-ad-user-auto-auth/
+ad-user-automation/
 ├── README.md
 ├── .gitignore
 ├── data/
@@ -111,8 +111,8 @@ One row has a blank username, to test the username builder.
 | Lars Fischer | Same username as Lena | Skipped |
 | Hana Kimura | OU `Finance` doesn't exist | Failed |
 | Ravi Menon | `GG_Marketing` doesn't exist | Created with warning |
-| Bart Fischer | Username over 20 characters | Failed |
-| Tomas Reyes | Extra spaces around the values | Created with spaces trimmed |
+| Bartholomew Featherstonehaugh | Username over 20 characters | Failed |
+| Tomas Reyes  | Extra spaces around the values | Created with spaces trimmed |
 
 Expected: 3 created, 1 skipped, 3 failed
 
