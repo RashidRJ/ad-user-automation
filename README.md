@@ -85,12 +85,12 @@ ad-user-automation/
 
 | Situation | What the script does |
 |---|---|
-| `FirstName`, `LastName`, or `OU` is blank | Fails row, logs ERROR, keeps going |
+| `FirstName`, `LastName`, or `OU` is blank | Fails row, logs error, keeps going |
 | `Username` is blank | Builds one (first initial + last name) |
-| Username already exists | Skips the row and logs warning |
-| Username is longer than 20 characters | Fails the row and logs error |
-| OU doesn't exist | Fails the row and logs error|
-| A group doesn't exist | Still creates the user and logs warning for group |
+| Username already exists | Skips row and logs warning |
+| Username is longer than 20 characters | Fails row and logs error |
+| OU doesn't exist | Fails row and logs error|
+| A group doesn't exist | Still creates user and logs warning for group |
 | Extra spaces around a value | Trims them |
 | Same CSV run twice | Second run skips everyone |
 
