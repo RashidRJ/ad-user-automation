@@ -1,0 +1,8 @@
+FirstName,LastName,Username,Department,Title,OU,Groups
+Lena,Fischer,lfischer,Sales,Sales Associate,Employees,GG_Sales
+Omar,,,Sales,Sales Associate,Employees,GG_Sales
+Lars,Fischer,lfischer,Sales,Sales Associate,Employees,GG_Sales
+Hana,Kimura,hkimura,Finance,Accountant,Finance,GG_Sales
+Ravi,Menon,rmenon,Sales,Sales Associate,Employees,GG_Marketing
+Bartholomew,Featherstonehaugh,bartholomew.featherstonehaugh,Sales,Account Manager,Employees,GG_Sales
+  Tomas , Reyes , treyes , Sales , Sales Associate , Employees , GG_Sales
