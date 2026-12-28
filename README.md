@@ -114,6 +114,6 @@ One row has a blank username, to test the username builder.
 | Bart Fischer | Username over 20 characters | Failed |
 | Tomas Reyes | Extra spaces around the values | Created with spaces trimmed |
 
-Expected: 5 created, 1 skipped, 3 failed
+Expected: 3 created, 1 skipped, 3 failed
 
 ---
