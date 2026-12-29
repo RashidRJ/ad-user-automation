@@ -11,7 +11,7 @@ It runs against the domain from my [IT support home lab](https://github.com/Rash
 - [ ] Logging and error handling
 - [ ] Password resets and extras
 
-## Before Running It
+## To Check Before Running
 
 - DC01 is running with AD (`lab.local`)
 - The script is run in `PowerShell` as admin on `DC01`
