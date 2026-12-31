@@ -170,7 +170,7 @@ On `DC01`, in PowerShell as admin, from the project folder:
 Get-ADUser mlopez -Properties Department, Title
 ```
  
-![PowerShell output of all five tests](images/one-user-tests.png)
+![PowerShell output of all five tests](images/five-test-output.png)
  
 ### Issue I ran into
 `DC01` kept crashing when I pasted my entire script into it. To get around this, I wrote the script on my PC, pushed it to GitHub, then  downloaded the repo onto `DC01` with `Invoke-WebRequest`. This also meant the script ran as a file, which it needs to find the CSV.
