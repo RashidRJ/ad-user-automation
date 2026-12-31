@@ -7,6 +7,7 @@ It runs against the domain from my [IT support home lab](https://github.com/Rash
 ## Progress
 
 - [x] CSV format and test files
+- [x] Create user from .csv file
 - [ ] Main script
 - [ ] Logging and error handling
 - [ ] Password resets and extras
@@ -61,7 +62,10 @@ ad-user-automation/
 ├── data/
 │   ├── users.csv     
 │   └── users-with-errors.csv  
-├── scripts/                  
+├──images/
+│	└── one-user-tests.png
+├── scripts/
+├──                  
 └── logs/                  
 ```
 
@@ -116,4 +120,59 @@ One row has a blank username, to test the username builder.
 
 Expected: 3 created, 1 skipped, 3 failed
 
+---
+
+
+## Creating AD User From CSV
+
+The goal of this first version was to create one AD user from a single row of the CSV, in the right OU on `DC01`, before running it on the whole file.
+ 
+### How it works
+ 
+- Reads one row from `data/users.csv` (the first row, unless `-Row` says otherwise)
+- Trims extra spaces and stops if `FirstName`, `LastName`, or `OU` is blank
+- Builds the username if it's blank (first initial + last name)
+- Looks up the OU in AD and stops if it doesn't exist
+- Skips the row if the username already exists
+- Asks for a temporary password while running, so no password is ever saved in the repo
+- Creates the user who chooses their password at first sign-in
+ 
+This version doesn't add the user to the groups in the CSV yet.
+ 
+### How to run it
+ 
+On `DC01`, in PowerShell as admin, from the project folder:
+ 
+```powershell
+# Dry run, shows what would happen without changing anything
+.\scripts\user-from-csv.ps1 -WhatIf
+ 
+# Create the user in the first row
+.\scripts\user-from-csv.ps1
+ 
+# Pick another row
+.\scripts\user-from-csv.ps1 -Row 6
+```
+ 
+### Tests
+ 
+| Test | Result |
+|---|---|
+| Dry run on row 1 | Showed `mlopez` going into `Employees`, nothing created |
+| Real run on row 1 | Created `mlopez` in `Employees`, enabled, with department and title |
+| Same run again | Warned that `mlopez` already exists and skipped it |
+| Dry run on row 6 (blank username) | Built `pnair` for the `IT` OU |
+| Row with an OU that doesn't exist | Stopped because there is no `Finance` OU |
+ 
+### Verification
+ 
+```powershell
+Get-ADUser mlopez -Properties Department, Title
+```
+ 
+![PowerShell output of all five tests](images/one-user-tests.png)
+ 
+### Issue I ran into
+`DC01` kept crashing when I pasted my entire script into it. To get around this, I wrote the script on my PC, pushed it to GitHub, then  downloaded the repo onto `DC01` with `Invoke-WebRequest`. This also meant the script ran as a file, which it needs to find the CSV.
+ 
 ---
