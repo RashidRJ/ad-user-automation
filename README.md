@@ -60,13 +60,13 @@ ad-user-automation/
 ├── README.md
 ├── .gitignore
 ├── data/
-│   ├── users.csv     
-│   └── users-with-errors.csv  
-├──images/
-│	└── one-user-tests.png
+│   ├── users.csv
+│   └── users-with-errors.csv
+├── images/
+│   └── one-user-tests.png
 ├── scripts/
-├──                  
-└── logs/                  
+│   └── user-from-csv.ps1
+└── logs/                
 ```
 
 ---
