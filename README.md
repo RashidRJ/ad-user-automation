@@ -56,8 +56,11 @@ ad-user-automation/
 │   ├── users.csv
 │   └── users-with-errors.csv
 ├── images/
-│   └── one-user-tests.png
+│   ├── five-test-output.png
+│   ├── john-locked-out.png
+│   └── unlock-tests.png
 ├── scripts/
+│   ├── unlock-user.ps1
 │   └── user-from-csv.ps1
 └── logs/                
 ```
