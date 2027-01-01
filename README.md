@@ -4,13 +4,6 @@ My goal on this project is to create AD users from a CSV file using a PowerShell
 
 It runs against the domain from my [IT support home lab](https://github.com/RashidRJ/it-support-homelab) (`lab.local`).
 
-## Progress
-
-- [x] CSV format and test files
-- [x] Create user from .csv file
-- [ ] Main script
-- [ ] Logging and error handling
-- [ ] Password resets and extras
 
 ## To Check Before Running
 
@@ -176,3 +169,46 @@ Get-ADUser mlopez -Properties Department, Title
 `DC01` kept crashing when I pasted my entire script into it. To get around this, I wrote the script on my PC, pushed it to GitHub, then  downloaded the repo onto `DC01` with `Invoke-WebRequest`. This also meant the script ran as a file, which it needs to find the CSV.
  
 ---
+
+ 
+## Unlocking an AD Account
+ 
+`scripts/unlock-user.ps1` unlocks one locked account and checks that it worked.
+ 
+### How it works
+ 
+- Searches for the account and stops if it doesn't exist
+- Warns and does nothing if the account isn't locked
+- Unlocks the account, then checks it again before saying it worked
+ 
+### How to run it
+ 
+On `DC01`, in PowerShell as admin, from the project folder:
+ 
+```powershell
+# Dry run, the account stays locked
+.\scripts\unlock-user.ps1 JohnSmith32 -WhatIf
+ 
+# Unlock the account
+.\scripts\unlock-user.ps1 JohnSmith32
+```
+ 
+### Tests
+ 
+I locked `John Smith` out on `CLIENT01` by entering the wrong password a few times, then ran the script on `DC01`.
+ 
+![John Smith locked out on CLIENT01](images/john-locked-out.png)
+ 
+| Test | Result |
+|---|---|
+| Dry run | Showed the unlock for `JohnSmith32` without doing it |
+| Real run | Unlocked `JohnSmith32` |
+| Same run again | Warned that `JohnSmith32` isn't locked out |
+ 
+![output of unlock tests](images/unlock-tests.png)
+ 
+### Issue I ran into
+`DC01` couldn't find `unlock-user.ps1` after I downloaded the repo. I hadn't unzipped the new download, so I was still in the old copy of the project. Running `Expand-Archive` with `-Force` replaced it with the new one.
+ 
+---
+ 
